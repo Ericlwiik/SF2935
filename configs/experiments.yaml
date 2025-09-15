@@ -1,0 +1,52 @@
+# Experiment batch definitions
+# Each top-level key is an experiment id.
+# Fields can override defaults in default.yaml.
+
+knn_pca:
+  description: kNN with PCA-reduced features
+  model: knn
+  params:
+    n_neighbors: [3, 5, 9]
+    weights: [uniform, distance]
+  pca:
+    enabled: true
+    n_components: 6
+
+rf_default:
+  description: Random Forest baseline
+  model: random_forest
+  params:
+    n_estimators: [200]
+    max_depth: [null, 6, 10]
+    min_samples_leaf: [1, 3]
+
+svm_rbf:
+  description: SVM RBF with standard scaling
+  model: svm_rbf
+  scaling: standard
+  params:
+    C: [0.1, 1, 10]
+    gamma: [scale, 0.1]
+
+mlp_small:
+  description: MLP small architecture
+  model: mlp
+  params:
+    hidden_layer_sizes: [(32,), (64,)]
+    alpha: [0.0001, 0.001]
+    max_iter: [400]
+
+gb_baseline:
+  description: Gradient Boosting baseline
+  model: gradient_boosting
+  params:
+    n_estimators: [200]
+    learning_rate: [0.05, 0.1]
+    max_depth: [2, 3]
+
+gpc_rbf:
+  description: Gaussian Process Classifier (RBF kernel)
+  model: gpc
+  params:
+    kernel: [RBF]
+    max_iter_predict: [200]
