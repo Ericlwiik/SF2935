@@ -1,4 +1,4 @@
-# SF2935 Heart Failure Prediction
+# SF2935 Heart Failure Prediction (Template å ändra efter våra behov)
 
 Binary classification project for the SF2935 course (Modern Methods of Statistical Learning). Dataset: Kaggle (fedesoriano) Heart Failure Prediction (approx. 918 × 11, binary target: heart disease presence). This repository provides a clean, reproducible scaffold for experiments with multiple classical ML models (kNN, Random Forest, Gradient Boosting, SVM, MLP, Gaussian Process Classifier) optionally preceded by PCA.
 
