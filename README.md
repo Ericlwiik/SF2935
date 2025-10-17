@@ -1,8 +1,8 @@
-# SF2935 Heart Failure Prediction (Template å ändra efter våra behov)
+# SF2935 Heart Failure Prediction
 
 Binary classification project for the SF2935 course (Modern Methods of Statistical Learning). Dataset: Kaggle (fedesoriano) Heart Failure Prediction (approx. 918 × 11, binary target: heart disease presence). This repository provides a clean, reproducible scaffold for experiments with multiple classical ML models (kNN, Random Forest, Gradient Boosting, SVM, MLP, Gaussian Process Classifier) optionally preceded by PCA.
 
-> Dataset link: https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction
+> Dataset link (add once accepted): https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction
 
 ## Objectives
 - Provide a modular, extensible experimentation framework.
@@ -93,6 +93,24 @@ make reproduce
 Artifacts:
 - Per-run metrics JSON: `experiments/runs/<run_id>/metrics.json`
 - Aggregated CSV: `experiments/results/aggregate_metrics.csv`
+
+### Neural Network (PyTorch) experiment
+
+Train the feedforward MLP defined in `heart_failure/models/neural_network.py`:
+
+```
+python scripts/train_nn.py --config configs/neural_network.yaml
+```
+
+The script performs a small hyperparameter sweep with stratified cross-validation and
+stores artefacts in the `models/` directory:
+
+- `mlp_heart_failure.pt`: trained PyTorch weights
+- `mlp_heart_failure_pipeline.joblib`: preprocessing pipeline (scaler)
+- `mlp_heart_failure_metrics.json`: validation & test metrics + loss curves
+
+Cross-validation diagnostics are also saved to
+`experiments/results/neural_network_cv_<timestamp>.json`.
 
 ## Adding a New Model
 1. Implement constructor in `src/heart_failure/models/registry.py`.

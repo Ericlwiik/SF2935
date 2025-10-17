@@ -22,9 +22,13 @@ Models considered:
 Add CV strategy, selection criteria, hyperparameter search description, and evaluation metrics.
 
 ## Results
+Populate with aggregated metrics table from `experiments/results/aggregate_metrics.csv`.
 
 ## Discussion
+Interpret comparative performance, overfitting risk, variance, calibration, and important features.
 
 ## Future Work
+Add tuning, explainability, calibration curves, fairness metrics.
 
 ## References
+TBD.
