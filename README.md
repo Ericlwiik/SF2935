@@ -1,162 +1,57 @@
 # SF2935 Heart Failure Prediction
 
-Binary classification project for the SF2935 course (Modern Methods of Statistical Learning). Dataset: Kaggle (fedesoriano) Heart Failure Prediction (approx. 918 × 11, binary target: heart disease presence). This repository provides a clean, reproducible scaffold for experiments with multiple classical ML models (kNN, Random Forest, Gradient Boosting, SVM, MLP, Gaussian Process Classifier) optionally preceded by PCA.
+Course project for SF2935 Modern Methods of Statistical Learning. The goal is to predict heart disease failure from the Kaggle "Heart Failure Prediction" dataset using a collection of classical machine-learning models and a simple neural network baseline. This README describes exactly what lives in the repository, how to set up the environment, where to find the final report, and how to reproduce every experiment.
 
-> Dataset link (add once accepted): https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction
+## GitHub Repository
+- Primary repository (to reference in the report): https://github.com/Ericlwiik/SF2935
 
-## Objectives
-- Provide a modular, extensible experimentation framework.
-- Ensure strict reproducibility (config files + seeds + environment specs).
-- Support batch experiment execution and logging of results.
+## Repository Layout
+- `README.md` – project overview and reproduction instructions.
+- `requirements.txt` – pinned Python dependencies for all notebooks.
+- `Models/` – Jupyter notebooks for each modelling approach (k-NN variants, SVM, Random Forest, AdaBoost, Gaussian Process, Neural Network).
+- `reports/final_report/report.md` – course report draft/final submission source.
+- `src/heart_failure/data/heart.csv` – local copy of the Kaggle dataset used in the experiments.
 
-## Repository Structure
-```
-configs/
-  default.yaml          # Global defaults (paths, seed, CV, metrics)
-  experiments.yaml      # Batch experiment definitions
-experiments/
-  protocols/            # High-level protocol descriptions (Markdown / YAML)
-  runs/                 # Auto-created run metadata per experiment
-  results/              # Aggregated CSV/JSON metrics and artifacts
-reports/
-  final_report/report.md
-scripts/
-  run_experiments.py    # Execute all experiments defined in configs/experiments.yaml
-  reproduce.py          # End-to-end reproduction (env check, data fetch, experiments)
-src/heart_failure/
-  data/                 # Data access & ingestion utilities
-  features/             # Feature engineering, transformers, PCA pipelines
-  models/               # Model registry & hyperparameter grids
-  utils/                # Generic helpers (config loading, logging, metrics)
-tests/                  # Basic smoke tests for scaffold
-.github/workflows/      # CI (lint + tests + formatting)
-```
+No additional scripts or configuration files are required; reproduction happens entirely through the notebooks inside `Models/`.
 
-## Quick Start
-Choose one of the following environment setup methods.
+## Environment Setup
+Execute the steps below on macOS, Linux, or WSL. Conda users can adapt the commands to `conda` if preferred.
 
-### 1. Conda (recommended)
-```
-conda create -n sf2935-hf python=3.11 -y
-conda activate sf2935-hf
-pip install --upgrade pip
-pip install -r requirements.txt
-```
+1. Clone the repository: `git clone https://github.com/Ericlwiik/SF2935.git`
+2. Navigate into the project: `cd SF2935`
+3. Create a clean environment: `python3 -m venv .venv`
+4. Activate it (macOS/Linux): `source .venv/bin/activate`
+5. Upgrade pip (optional but recommended): `pip install --upgrade pip`
+6. Install all required packages: `pip install -r requirements.txt`
 
-### 2. Python venv
-```
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
+The `requirements.txt` file pins versions of NumPy, pandas, scikit-learn, matplotlib, seaborn, PyTorch, JupyterLab, and the Kaggle API—exactly the stack used in the notebooks.
 
-### 3. Docker
-Build image:
-```
-docker build -t sf2935-hf:latest .
-```
-Run container (mount local repo for iterative dev):
-```
-docker run --rm -it -v $(pwd):/workspace -w /workspace sf2935-hf:latest bash
-```
-Inside container:
-```
-python scripts/run_experiments.py --config configs/experiments.yaml
-```
+## Data Acquisition
+1. Download `heart.csv` from https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction
+2. Place the CSV at `src/heart_failure/data/heart.csv`.
 
-## Data Preparation
-1. Create directory: `mkdir -p data/raw`
-2. Download the Kaggle dataset (after authenticating with the Kaggle API):
-```
-# Ensure kaggle.json is in ~/.kaggle (chmod 600)
-python -m kaggle competitions download -c heart-failure-prediction  # or datasets download fedesoriano/heart-failure-prediction
-unzip heart-failure-prediction*.zip -d data/raw
-```
-3. Place the CSV (e.g. `heart.csv` or similar) in `data/raw/`.
+The notebooks assume this exact relative path when loading the data. No additional preprocessing is necessary; each notebook handles its own train/test splitting and encoding.
 
-The loader attempts to detect the target column (default: `HeartDisease`).
+## Notebook Guide
+Launch JupyterLab (`jupyter lab`) or the classic notebook interface (`jupyter notebook`) from the project root after the environment is active. Run the notebooks from top to bottom to reproduce the reported metrics.
 
-## Running Experiments
-Single batch (all experiments listed in `configs/experiments.yaml`):
-```
-python scripts/run_experiments.py --config configs/experiments.yaml
-```
-Specify subset:
-```
-python scripts/run_experiments.py --config configs/experiments.yaml --only knn_pca rf_default
-```
-Reproduce full pipeline (data check + experiments):
-```
-make reproduce
-```
-Artifacts:
-- Per-run metrics JSON: `experiments/runs/<run_id>/metrics.json`
-- Aggregated CSV: `experiments/results/aggregate_metrics.csv`
+- `Models/kNN.ipynb` – baseline k-nearest neighbours classifier with default hyperparameters.
+- `Models/k-NN with PCA.ipynb` – k-NN preceded by PCA dimensionality reduction.
+- `Models/k-NN ny.ipynb` – extended k-NN exploration including tuning with `GridSearchCV` and comparisons to tree ensembles.
+- `Models/randomforest.ipynb` – random forest workflow with evaluation metrics and feature importance plots.
+- `Models/adaboost.ipynb` – AdaBoost classifier with preprocessing pipeline and diagnostics.
+- `Models/SVM.ipynb` – support vector machine (RBF kernel) with scaling, grid search, and cross-validation.
+- `Models/GaussianProcess.ipynb` – Gaussian Process classifier variant; includes discussion of computational cost.
+- `Models/NeuralNetworks.ipynb` – PyTorch multilayer perceptron baseline with stratified folds and performance tracking.
 
-### Neural Network (PyTorch) experiment
+Each notebook saves intermediate figures and confusion matrices inline. If you need to export artefacts (e.g., CSV files with predictions), rerun the final cells and save manually from the notebook interface.
 
-Train the feedforward MLP defined in `heart_failure/models/neural_network.py`:
+## Reproducing Reported Results
+Follow these steps to mirror the lab output referenced in the final report:
 
-```
-python scripts/train_nn.py --config configs/neural_network.yaml
-```
+1. Complete the environment setup and data acquisition steps above.
+2. Start JupyterLab in the repository root: `jupyter lab`
+3. For each notebook listed under `Models/`, run all cells sequentially. Seed values are fixed within the notebooks to keep results deterministic.
+4. Record key metrics (accuracy, F1, Recall, confusion matrices) from the notebook outputs for inclusion in the final report.
+5. (Optional) If you modify hyperparameters, document the change in a new markdown cell so others can trace the variation.
 
-The script performs a small hyperparameter sweep with stratified cross-validation and
-stores artefacts in the `models/` directory:
-
-- `mlp_heart_failure.pt`: trained PyTorch weights
-- `mlp_heart_failure_pipeline.joblib`: preprocessing pipeline (scaler)
-- `mlp_heart_failure_metrics.json`: validation & test metrics + loss curves
-
-Cross-validation diagnostics are also saved to
-`experiments/results/neural_network_cv_<timestamp>.json`.
-
-## Adding a New Model
-1. Implement constructor in `src/heart_failure/models/registry.py`.
-2. Add hyperparameter grid (optional) to `MODEL_PARAM_GRIDS`.
-3. Reference model in a new experiment block inside `configs/experiments.yaml`.
-
-## Configuration Schema (simplified)
-```
-seed: 42
-paths:
-  data: data/raw
-  results: experiments/results
-  runs: experiments/runs
-cv:
-  folds: 5
-  shuffle: true
-  stratify: true
-metrics: [accuracy, roc_auc, f1, precision, recall]
-```
-Each experiment entry in `configs/experiments.yaml` can override any default.
-
-## CI Pipeline
-GitHub Actions workflow runs on push / PR:
-- Install dependencies
-- Ruff (lint) + Black (format check)
-- Pytest (unit tests)
-
-## Makefile Targets
-```
-make install     # pip install -r requirements.txt
-make lint        # ruff + black --check
-make format      # black + ruff --fix
-make test        # pytest (unit tests)
-make reproduce   # Full reproduction pipeline
-```
-
-## Roadmap / Next Steps
-- Add hyperparameter tuning module (Optuna).
-- Integrate model explainability (SHAP / permutation importance).
-- Add calibration plots & fairness checks.
-
-## License
-Add license file (e.g. MIT) as needed.
-
-## Citation
-Add any academic references once report is finalized.
-
----
-Generated scaffold – fill in dataset link when repository is public and dataset usage confirmed.
