@@ -52,6 +52,5 @@ Follow these steps to mirror the lab output referenced in the final report:
 1. Complete the environment setup and data acquisition steps above.
 2. Start JupyterLab in the repository root: `jupyter lab`
 3. For each notebook listed under `Models/`, run all cells sequentially. Seed values are fixed within the notebooks to keep results deterministic.
-4. Record key metrics (accuracy, F1, Recall, confusion matrices) from the notebook outputs for inclusion in the final report.
-5. (Optional) If you modify hyperparameters, document the change in a new markdown cell so others can trace the variation.
+4. Record key metrics (accuracy, F1, Recall, confusion matrices) from the notebook outputs.
 
