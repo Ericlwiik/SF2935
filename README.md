@@ -21,7 +21,7 @@ Execute the steps below on macOS, Linux, or WSL. Conda users can adapt the comma
 2. Navigate into the project: `cd SF2935`
 3. Create a clean environment: `python3 -m venv .venv`
 4. Activate it (macOS/Linux): `source .venv/bin/activate`
-5. Upgrade pip (optional but recommended): `pip install --upgrade pip`
+5. Upgrade pip: `pip install --upgrade pip`
 6. Install all required packages: `pip install -r requirements.txt`
 
 The `requirements.txt` file pins versions of NumPy, pandas, scikit-learn, matplotlib, seaborn, PyTorch, JupyterLab, and the Kaggle API—exactly the stack used in the notebooks.
