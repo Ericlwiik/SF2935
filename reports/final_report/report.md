@@ -1,34 +1,31 @@
-# Final Report (Draft)
+# Prediction of Heart Failure using Machine Learning Methods
 
-Repository: https://github.com/Ericlwiik/SF2935
+## 1. Introduction
 
-## Overview
-Heart Failure Prediction using classical ML models with optional PCA dimensionality reduction.
+## 2. Methodology
+### 2.1 Data Preparation
+#### 2.1.1 Preprocessing
+#### 2.1.2 Dimensionality Reduction
+### 2.2 Evaluation Strategy
+### 2.3 Classification Methods
+#### 2.3.1 k-Nearest Neighbors (k-NN)
+#### 2.3.2 k-NN with PCA
+#### 2.3.3 Decision Trees
+#### 2.3.4 Random Forest
+#### 2.3.5 Boosting (AdaBoost)
+#### 2.3.6 Neural Networks
+#### 2.3.7 Support Vector Machines (SVM)
+#### 2.3.8 Gaussian Processes Classifier
 
-## Dataset
-Placeholder: Kaggle Heart Failure Prediction (fedesoriano). Add EDA, variable descriptions, and preprocessing notes here.
+## 3. Results
 
-## Methods
-Models considered:
-- k-Nearest Neighbors
-- Random Forest
-- Gradient Boosting
-- Support Vector Machine (RBF)
-- Multi-Layer Perceptron (shallow)
-- Gaussian Process Classifier
-- (Optional) PCA before classifier
-
-## Experimental Protocol
-Add CV strategy, selection criteria, hyperparameter search description, and evaluation metrics.
-
-## Results
-Populate with aggregated metrics table from `experiments/results/aggregate_metrics.csv`.
-
-## Discussion
-Interpret comparative performance, overfitting risk, variance, calibration, and important features.
-
-## Future Work
-Add tuning, explainability, calibration curves, fairness metrics.
+## 4. Conclusion
 
 ## References
-TBD.
+
+## Appendix
+### A. Predictive Mean and Variance under the Laplace Approximation
+### B. Kernel Definitions and Notes
+### C. Random Forest Algorithm
+### D. AdaBoost Algorithm
+### E. Confusion Matrices of Applied Models
