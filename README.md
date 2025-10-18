@@ -9,7 +9,7 @@ Course project for SF2935 Modern Methods of Statistical Learning. The goal is to
 - `README.md` – project overview and reproduction instructions.
 - `requirements.txt` – pinned Python dependencies for all notebooks.
 - `Models/` – Jupyter notebooks for each modelling approach (k-NN variants, SVM, Random Forest, AdaBoost, Gaussian Process, Neural Network).
-- `reports/final_report/report.md` – course report draft/final submission source.
+- `reports/final_report/report.md` – Final submission report structure.
 - `src/heart_failure/data/heart.csv` – local copy of the Kaggle dataset used in the experiments.
 
 No additional scripts or configuration files are required; reproduction happens entirely through the notebooks inside `Models/`.
