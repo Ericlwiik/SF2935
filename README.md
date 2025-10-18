@@ -3,7 +3,7 @@
 Course project for SF2935 Modern Methods of Statistical Learning. The goal is to predict heart disease failure from the Kaggle "Heart Failure Prediction" dataset using a collection of classical machine-learning models as well as a simple Neural Network baseline and a Gaussian Process classifier. This README describes exactly what lives in the repository, how to set up the environment and how to reproduce every experiment.
 
 ## GitHub Repository
-- Primary repository (to reference in the report): https://github.com/Ericlwiik/SF2935
+- Primary repository: https://github.com/Ericlwiik/SF2935
 
 ## Repository Layout
 - `README.md` – project overview and reproduction instructions.
